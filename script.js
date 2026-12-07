@@ -1,4 +1,4 @@
-/* 7·8·9·10·11·12주차 수강 신청 및 내역 관리 프로토타입 */
+/* 7·8·9·10·11·12·13주차 수강 신청 및 내역 관리 프로토타입 */
 
 // 10주차: 주소에 맞는 메뉴 표시와 모바일 메뉴 상태 관리
 const mainNav = document.querySelector("#mainNav");
@@ -265,7 +265,7 @@ const restartRegister = document.querySelector("#restartRegister");
 // 현재 단계 표시
 let currentStep = null;
 
-function showStep(index) {
+function showStep(index, save = true) {
   currentStep = index;
   registerStart.hidden = true;
   registerComplete.hidden = true;
@@ -290,6 +290,7 @@ function showStep(index) {
   const heading = registerSteps[index].querySelector("h3");
   heading.setAttribute("tabindex", "-1");
   heading.focus();
+  if (save) saveDraft();
 }
 
 // 오류 표시 및 해제
@@ -567,6 +568,7 @@ registerForm.addEventListener("submit", async function (event) {
   isSubmitting = true;
   registerForm.setAttribute("aria-busy", "true");
   registerButton.disabled = true;
+  draftDiscard.disabled = true;
   backToRegisterStep2.disabled = true;
   registerButton.textContent = "저장 중…";
   submitStatus.classList.remove("is-error");
@@ -575,6 +577,8 @@ registerForm.addEventListener("submit", async function (event) {
     // 서버 없는 프로토타입에서 처리 중 상태를 확인하기 위한 짧은 대기
     await new Promise(function (resolve) { setTimeout(resolve, 600); });
     addRegistration();
+    clearDraft();
+    clearTrialDraft();
     currentStep = null;
     registerForm.hidden = true;
     registerProgress.hidden = true;
@@ -590,13 +594,17 @@ registerForm.addEventListener("submit", async function (event) {
     isSubmitting = false;
     registerForm.removeAttribute("aria-busy");
     registerButton.disabled = false;
+    draftDiscard.disabled = false;
     backToRegisterStep2.disabled = false;
     registerButton.textContent = registerForm.hidden ? "신청 완료하기" : "다시 시도하기";
   }
 });
 
 // 다시 신청
-restartRegister.addEventListener("click", function () {
+function resetRegistration() {
+  if (isSubmitting) return;
+  clearDraft();
+  clearTrialDraft();
   registerForm.reset();
 
   formData.name = "";
@@ -633,10 +641,10 @@ restartRegister.addEventListener("click", function () {
   backToRegisterStep2.disabled = false;
   registerForm.removeAttribute("aria-busy");
   updateApplicantFeedback();
-  showStep(0);
+  showStep(0, false);
   nameInput.focus();
-});
-
+}
+restartRegister.addEventListener("click", resetRegistration);
 
 // 각 루트 안에서만 상태를 관리하므로 여러 탭 묶음이 서로 간섭하지 않는다.
 const tabComponents = Array.from(document.querySelectorAll('[data-ui-tabs]')).map(initializeTabs);
@@ -919,3 +927,135 @@ document.querySelector("#historyStart").addEventListener("click", function () {
 });
 
 renderRegistrations();
+
+// 13주차: 최종 내역(localStorage)과 별도로 같은 탭의 작성 상태를 보관한다.
+const DRAFT_KEY = "chois-dance-draft-v1";
+const TRIAL_DRAFT_KEY = "chois-dance-trial-draft-v1";
+const draftNotice = document.querySelector("#draftNotice");
+const draftStatus = document.querySelector("#draftStatus");
+const draftDiscard = document.querySelector("#draftDiscard");
+const trialDraftStatus = document.querySelector("#trialDraftStatus");
+function draftMessage(message) {
+  draftNotice.hidden = !message;
+  if (draftStatus.textContent !== message) draftStatus.textContent = message;
+}
+function getDraftValues() {
+  return { version: 1, name: nameInput.value, phone: phoneInput.value,
+    plan: registerPlan.value, className: registerClass.value, days: classDays.value,
+    mixClass: mixClass.value, mixDays: mixDays.value, step: currentStep };
+}
+function clearDraft() {
+  try { sessionStorage.removeItem(DRAFT_KEY); draftMessage(""); return true; }
+  catch { draftMessage("임시 내용을 지우지 못했습니다. 이 탭을 닫으면 작성 내용이 삭제됩니다."); return false; }
+}
+function saveDraft() {
+  if (isSubmitting || currentStep === null || registerForm.hidden) return;
+  const draft = getDraftValues();
+  if (!draft.name && !draft.phone && !draft.plan && !draft.className && !draft.days && draft.step === 0) {
+    clearDraft(); return;
+  }
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    draftMessage("작성 중인 내용을 이 탭에 임시 보관했습니다. 아직 신청 완료 전입니다.");
+  } catch {
+    draftMessage("임시 보관하지 못했습니다. 현재 입력은 유지되지만 새로고침하면 사라질 수 있습니다.");
+  }
+}
+function selectDraftValue(select, value) {
+  select.value = typeof value === "string" && Array.from(select.options).some(option => option.value === value) ? value : "";
+}
+function restoreDraft() {
+  let draft;
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    draft = JSON.parse(raw);
+    if (!draft || draft.version !== 1 || typeof draft.name !== "string" || typeof draft.phone !== "string") throw new Error("invalid draft");
+  } catch {
+    draftMessage("작성 내용을 불러오지 못했습니다. 새 신청을 시작해주세요. 기존 완료 내역은 그대로입니다."); return;
+  }
+  nameInput.value = draft.name.slice(0, 30);
+  phoneInput.value = formatPhoneNumber(draft.phone);
+  selectDraftValue(registerPlan, draft.plan);
+  selectDraftValue(registerClass, draft.className);
+  selectDraftValue(classDays, draft.days);
+  selectDraftValue(mixClass, draft.mixClass);
+  selectDraftValue(mixDays, draft.mixDays);
+  syncMixField();
+  updateApplicantFeedback();
+  const applicantValid = nameInput.value.trim().length >= 2 && /^010-\d{4}-\d{4}$/.test(phoneInput.value);
+  let step = Number.isInteger(draft.step) && draft.step >= 0 && draft.step <= 2 ? draft.step : 0;
+  if (!applicantValid) step = 0;
+  if (step === 2 && checkClassFields()) step = 1;
+  // 최종 저장에 쓰는 데이터도 화면의 복구 값과 일치시킨다.
+  Object.assign(formData, { name: nameInput.value.trim(), phone: phoneInput.value,
+    plan: registerPlan.value, className: registerClass.value, days: classDays.value,
+    mixClass: mixClass.disabled ? "" : mixClass.value, mixDays: mixDays.disabled ? "" : mixDays.value });
+  summaryName.textContent = formData.name;
+  summaryPhone.textContent = formData.phone;
+  summaryClass.textContent = registrationClasses(formData);
+  summaryPlan.textContent = formData.plan;
+  showStep(step, false);
+  draftMessage("작성 중이던 신청 내용을 복구했습니다. " + (step + 1) + "단계부터 이어서 진행해주세요. 아직 신청 완료 전입니다.");
+  // URL과 실제 복구 화면을 맞추되 새 방문 이력은 만들지 않는다.
+  window.history.replaceState(null, "", "#subscribe");
+  updateCurrentNav();
+}
+registerForm.addEventListener("input", saveDraft);
+registerForm.addEventListener("change", saveDraft);
+mixAlternativeList.addEventListener("click", saveDraft);
+draftDiscard.addEventListener("click", function () {
+  if (isSubmitting) return;
+  resetRegistration();
+  if (!draftStatus.textContent) draftMessage("작성 중인 내용만 초기화했습니다. 기존 신청 내역은 유지됩니다.");
+});
+function clearTrialDraft() {
+  let removed = true;
+  try { sessionStorage.removeItem(TRIAL_DRAFT_KEY); }
+  catch { removed = false; }
+  trialName.value = ""; trialAgree.checked = false;
+  infoMessage.hidden = true;
+  infoButton.textContent = "체험 수업 안내 보기";
+  handleTrialNameInput(); handleTrialAgreeChange();
+  trialDraftStatus.textContent = removed ? "" : "화면은 초기화했지만 체험 임시값을 지우지 못했습니다. 이 탭을 닫아주세요.";
+}
+function saveTrialDraft() {
+  try {
+    if (!trialName.value && !trialAgree.checked) sessionStorage.removeItem(TRIAL_DRAFT_KEY);
+    else sessionStorage.setItem(TRIAL_DRAFT_KEY, JSON.stringify({name:trialName.value, agreed:trialAgree.checked, infoOpen:!infoMessage.hidden}));
+    trialDraftStatus.textContent = trialName.value || trialAgree.checked ? "체험 신청 준비 내용을 이 탭에 임시 보관했습니다. 아직 신청 완료 전입니다." : "";
+  } catch { trialDraftStatus.textContent = "임시 보관하지 못했습니다. 새로고침하면 체험 신청 준비 내용이 사라질 수 있습니다."; }
+}
+trialName.addEventListener("input", saveTrialDraft);
+trialAgree.addEventListener("change", saveTrialDraft);
+infoButton.addEventListener("click", saveTrialDraft);
+trialStartButton.addEventListener("click", function () {
+  if (isSubmitting || !trialAgree.checked) return;
+  if (trialName.value.trim().length < 2) {
+    trialDraftStatus.textContent = "체험 신청자 이름을 2자 이상 입력해주세요."; trialName.focus(); return;
+  }
+  // 진행 중인 신청을 덮어쓰지 않고 먼저 이어서 확인하게 한다.
+  if (currentStep !== null && !registerForm.hidden && (nameInput.value || phoneInput.value || registerPlan.value || registerClass.value)) {
+    draftMessage("작성 중인 신청이 있습니다. 이어서 진행하거나 ‘처음부터 다시 작성’ 후 무료 체험을 선택해주세요.");
+  } else {
+    const applicantName = trialName.value.trim();
+    if (!registerComplete.hidden) resetRegistration();
+    nameInput.value = applicantName;
+    registerPlan.value = "무료 체험 1회";
+    syncMixField(); updateApplicantFeedback(); showStep(0);
+    draftMessage("체험 신청을 이어서 작성합니다. 연락처와 클래스·요일을 확인한 뒤 신청을 완료해주세요.");
+  }
+  window.location.hash = "subscribe"; updateCurrentNav();
+  registerSteps[currentStep].querySelector("input, select, button").focus();
+});
+try {
+  const trial = JSON.parse(sessionStorage.getItem(TRIAL_DRAFT_KEY));
+  if (trial && typeof trial.name === "string") {
+    trialName.value = trial.name.slice(0, 10); trialAgree.checked = trial.agreed === true;
+    infoMessage.hidden = trial.infoOpen !== true;
+    infoButton.textContent = infoMessage.hidden ? "체험 수업 안내 보기" : "체험 수업 안내 닫기";
+    handleTrialNameInput(); handleTrialAgreeChange();
+    trialDraftStatus.textContent = "체험 신청 준비 내용을 복구했습니다. 아직 신청 완료 전입니다.";
+  }
+} catch { trialDraftStatus.textContent = "체험 신청 준비 내용을 불러오지 못했습니다. 다시 입력해주세요."; }
+restoreDraft();

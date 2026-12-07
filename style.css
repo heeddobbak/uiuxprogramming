@@ -715,3 +715,8 @@ a { text-underline-offset: 3px; }
 .mix-card-title, .mix-card-time { display: block; line-height: 1.5; }
 .mix-card-title { font-size: 16px; }
 .mix-card-time { margin-top: 4px; font-size: 16px; }
+
+/* 13주차: 작성 상태와 다음 행동 안내 */
+.draft-notice { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:16px; margin:16px 0; border:1px solid #74748a; border-radius:12px; background:#f3f3fa; }
+.draft-notice p { flex:1 1 240px; margin:0; color:#303064; }
+.draft-notice button { flex:0 1 auto; }

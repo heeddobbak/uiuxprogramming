@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 
 <body>
@@ -175,6 +175,11 @@
         <li>3. 신청 내용 확인</li>
       </ol>
 
+      <div id="draftNotice" class="draft-notice" hidden>
+        <p id="draftStatus" role="status" aria-live="polite"></p>
+        <button id="draftDiscard" type="button">처음부터 다시 작성</button>
+      </div>
+
       <!-- 단계형 수강 신청 폼 -->
       <form id="register-form" novalidate hidden>
 
@@ -210,6 +215,7 @@
             <option value="주 2회 (월 8회)">주 2회 (월 8회)</option>
             <option value="주 4회 (월 16회)">주 4회 (월 16회)</option>
             <option value="Mix 4회">Mix 4회</option>
+            <option value="무료 체험 1회">무료 체험 1회</option>
           </select>
 
           <p id="planError" class="register-error" aria-live="polite"></p>
@@ -366,6 +372,8 @@
 
     <section id="event-practice">
       <h2>무료 체험 수업</h2>
+      <p>이름과 안내사항을 확인한 뒤 신청 화면에서 연락처·클래스·요일을 선택합니다. 실제 접수 없이 브라우저에 저장하는 과제용 체험입니다.</p>
+      <p id="trialDraftStatus" role="status" aria-live="polite"></p>
 
       <div class="event-grid">
         <article class="event-card">
@@ -415,7 +423,7 @@
     <p>© 초이스 댄스 스튜디오 | Choi's Dance Studio</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=13"></script>
 
 </body>
 
