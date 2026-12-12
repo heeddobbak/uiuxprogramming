@@ -1,4 +1,4 @@
-/* 7·8·9·10·11·12·13주차 수강 신청 및 내역 관리 프로토타입 */
+/* 초이스 댄스 스튜디오 · 기말 완성본 (기존 7~14주차 기능 유지) */
 
 // 10주차: 주소에 맞는 메뉴 표시와 모바일 메뉴 상태 관리
 const mainNav = document.querySelector("#mainNav");
@@ -469,8 +469,23 @@ function updateScheduleFeedback() {
   }
 }
 
+
+// 기말: 체험 신청과 정규 수강의 안내를 구분한다.
+function syncPlanGuidance() {
+  const isTrial = registerPlan.value === "무료 체험 1회";
+  document.querySelector("#planHelp").textContent = isTrial
+    ? "무료 체험 1회입니다. 희망 클래스와 요일을 선택해주세요. 방문 날짜·시간은 신청 후 학원과 협의합니다."
+    : "수강 유형을 선택해주세요. Mix 4회는 서로 다른 두 클래스를 함께 수강하는 유형입니다.";
+  document.querySelector("#classDaysLabel").textContent = isTrial ? "희망 수강 요일" : "수강 요일";
+  document.querySelector("#classDaysHelp").textContent = isTrial
+    ? "화·목 또는 수·금 클래스 중 희망 요일을 선택해주세요. 화~금 운영일과 수업 시간표에 맞춰 실제 방문 날짜는 학원과 협의합니다."
+    : "화·목 클래스 또는 수·금 클래스를 선택해주세요. 주 4회는 화·수·목·금에 수강합니다.";
+  document.querySelector("#trialSummaryNote").hidden = !isTrial;
+}
+
 // Mix 선택에 따라 표시·활성화·필수 여부를 함께 변경한다.
 function syncMixField() {
+  syncPlanGuidance();
   const isMix = registerPlan.value === "Mix 4회";
   mixClassField.hidden = !isMix;
   mixClass.disabled = !isMix;
@@ -584,6 +599,7 @@ registerForm.addEventListener("submit", async function (event) {
     registerProgress.hidden = true;
     registerComplete.hidden = false;
     registerMessage.textContent = formData.name + "님의 신청 내역이 이 브라우저에 저장되었습니다.";
+    document.querySelector("#trialCompletionNote").hidden = formData.plan !== "무료 체험 1회";
     registerMessage.classList.add("is-success");
     registerMessage.focus();
   } catch (error) {
@@ -631,6 +647,7 @@ function resetRegistration() {
   summaryPhone.textContent = "";
   summaryClass.textContent = "";
   summaryPlan.textContent = "";
+  document.querySelector("#trialCompletionNote").hidden = true;
   registerMessage.textContent = "";
   registerMessage.classList.remove("is-success");
 
@@ -657,9 +674,11 @@ function handleInfoClick() {
   if (infoMessage.hidden === true) {
     infoMessage.hidden = false;
     infoButton.textContent = "체험 수업 안내 닫기";
+    infoButton.setAttribute("aria-expanded", "true");
   } else {
     infoMessage.hidden = true;
     infoButton.textContent = "체험 수업 안내 보기";
+    infoButton.setAttribute("aria-expanded", "false");
   }
 }
 
@@ -868,6 +887,11 @@ function renderRegistrationDetail() {
     ["신청일", new Date(record.createdAt).toLocaleString("ko-KR")],
     ["상태", record.status === "cancelled" ? "취소됨" : "신청 완료"]
   ];
+  if (record.plan === "무료 체험 1회") {
+    rows.push(["체험 일정", record.status === "cancelled"
+      ? "취소된 체험 신청입니다. 방문 예약은 확정되지 않았습니다."
+      : "희망 요일 기준 신청입니다. 실제 이용 시 화~금 운영일과 클래스 시간표에 맞춰 학원과 방문 날짜·시간을 협의해주세요. 방문 예약 확정은 아닙니다."]);
+  }
   rows.forEach(function (row) {
     const label = document.createElement("dt");
     const value = document.createElement("dd");
@@ -1016,6 +1040,7 @@ function clearTrialDraft() {
   trialName.value = ""; trialAgree.checked = false;
   infoMessage.hidden = true;
   infoButton.textContent = "체험 수업 안내 보기";
+  infoButton.setAttribute("aria-expanded", "false");
   handleTrialNameInput(); handleTrialAgreeChange();
   trialDraftStatus.textContent = removed ? "" : "화면은 초기화했지만 체험 임시값을 지우지 못했습니다. 이 탭을 닫아주세요.";
 }
@@ -1053,9 +1078,22 @@ try {
   if (trial && typeof trial.name === "string") {
     trialName.value = trial.name.slice(0, 10); trialAgree.checked = trial.agreed === true;
     infoMessage.hidden = trial.infoOpen !== true;
+    infoButton.setAttribute("aria-expanded", String(!infoMessage.hidden));
     infoButton.textContent = infoMessage.hidden ? "체험 수업 안내 보기" : "체험 수업 안내 닫기";
     handleTrialNameInput(); handleTrialAgreeChange();
     trialDraftStatus.textContent = "체험 신청 준비 내용을 복구했습니다. 아직 신청 완료 전입니다.";
   }
 } catch { trialDraftStatus.textContent = "체험 신청 준비 내용을 불러오지 못했습니다. 다시 입력해주세요."; }
 restoreDraft();
+
+// 기말: 주요 행동 링크도 목적지 제목으로 키보드 초점을 이어준다.
+document.querySelectorAll(".in-page-link").forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    requestAnimationFrame(function () {
+      if (document.activeElement === link || document.activeElement === document.body) {
+        focusDestination(link.getAttribute("href"));
+      }
+    });
+  });
+});

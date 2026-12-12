@@ -4,30 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="초이스 댄스 스튜디오의 클래스와 시간표를 확인하고 무료 체험 신청 과정을 이용해보세요. 화~금 운영, 체험 일정은 신청 후 협의합니다.">
   <title>초이스 댄스 스튜디오 | Choi's Dance Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=final-2">
 </head>
 
 <body>
-  <!--
-  사용자: 초이스 댄스 스튜디오의 수업을 알아보고 수강을 원하는 사람
-  목적: 스튜디오와 클래스 정보를 확인하고 자신에게 맞는 수업을 찾는다.
-  핵심 행동: 원하는 클래스를 확인하고 수강 신청으로 이어진다.
-  정보 순서: 스튜디오 소개 → 클래스 소개 → 수강 방법 → 수강 신청
-
-  향후 발전 계획:
-  클래스별 상세 설명, 수업 시간표, 수업 소개 영상을 추가하고
-  회원이 원하는 클래스를 선택하여 등록과 결제까지
-  쉽게 진행할 수 있는 서비스로 발전시킨다.
-  -->
+  <!-- 기말: 클래스 탐색 → 무료 체험 → 신청·결과 확인. 실제 접수 없는 브라우저 저장 프로토타입. -->
 
   <header>
-    <h1>초이스 댄스 스튜디오</h1>
-    <p>춤을 좋아하는 모든 분들이 즐겁게 춤을 배울 수 있는 공간입니다.</p>
+    <div class="brand-row">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true">C</span><div><p class="brand-caption">CHOI'S DANCE STUDIO</p><h1>초이스 댄스 스튜디오</h1></div></div>
+      <span class="opening-badge">화~금 운영</span>
+    </div>
 
     <button id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false" hidden>메뉴 열기</button>
     <nav id="mainNav" aria-label="주요 메뉴">
@@ -35,24 +28,30 @@
         <li><a href="#about">스튜디오 소개</a></li>
         <li><a href="#features">클래스 소개</a></li>
         <li><a href="#steps">수강 방법</a></li>
-        <li><a href="#subscribe">수강 신청</a></li>
         <li><a href="#event-practice">무료 체험</a></li>
+        <li><a href="#subscribe">수강 신청</a></li>
         <li><a href="#registration-history">내 신청 내역</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section id="about">
-      <h2>스튜디오 소개</h2>
-      <h3>CHOOSE YOUR DANCE</h3>
-      <p>초이스 댄스 스튜디오는 누구나 즐겁게 춤을 배우고 자신에게 맞는 댄스를 선택할 수 있는 공간입니다.</p>
-
-      <img src="./assets/images/choisdancestudio.png" alt="CHOI'S DANCE STUDIO — 초이스 댄스 스튜디오 브랜드 이미지">
+    <section id="about" class="studio-hero" aria-labelledby="studioTitle">
+      <div class="hero-copy">
+        <h2 id="studioTitle" class="eyebrow">스튜디오 소개</h2>
+        <h3>CHOOSE<br>YOUR DANCE<span class="hero-dot" aria-hidden="true">.</span></h3>
+        <p class="hero-lead">춤을 좋아하는 마음,<br>초이스에서 시작해 보세요.</p>
+        <p>초이스 댄스 스튜디오는 누구나 즐겁게 춤을 배우고 자신에게 맞는 댄스를 선택할 수 있는 공간입니다.</p>
+        <div class="hero-actions"><a class="button-link in-page-link" href="#features">클래스·시간표 보기</a><a class="text-link in-page-link" href="#event-practice">무료 체험 알아보기 <span aria-hidden="true">↗</span></a></div>
+        <p class="hero-note">화~금 운영 · 클래스별 1회 무료 체험 · 방문 일정은 신청 후 협의</p>
+      </div>
+      <figure class="hero-media"><img src="./assets/images/choisdancestudio.png" alt="CHOI'S DANCE STUDIO — 초이스 댄스 스튜디오 브랜드 이미지"><figcaption>MOVE TO YOUR OWN RHYTHM</figcaption></figure>
     </section>
 
     <section id="features" class="ui-tabs" data-ui-tabs data-vertical-query="(max-width: 768px)">
-      <h2>클래스 소개</h2>
+      <p class="eyebrow">01 / FIND YOUR CLASS</p>
+      <h2>나에게 맞는 클래스 찾기</h2>
+      <p class="section-intro">클래스를 골라 수업 내용과 시간표를 확인해보세요. 모든 클래스는 화·목 / 수·금 클래스로 운영합니다.</p>
 
       <div class="tabs ui-tablist" role="tablist" aria-label="클래스 선택">
         <button id="tab-danceeter" class="tab ui-tab is-active" type="button" role="tab" aria-selected="true"
@@ -84,8 +83,8 @@
 
         <ul class="feature-list">
           <li class="feature-card">
-            <h3>Dance-eter</h3>
-            <p>신나는 음악과 춤을 통해 즐겁게 운동하는 다이어트 댄스 클래스입니다.</p>
+            <div class="class-copy"><p class="class-tag">DANCE & FITNESS</p><h3>Dance-eter</h3><p>신나는 음악과 춤을 통해 즐겁게 운동하는 다이어트 댄스 클래스입니다.</p><a class="text-link in-page-link" href="#event-practice" aria-label="Dance-eter 소개에서 무료 체험 안내 보기">무료 체험 안내 보기 <span aria-hidden="true">↗</span></a></div>
+            <div class="class-timetable"><p class="timetable-label">CLASS SCHEDULE</p><dl><dt>수업 요일</dt><dd>화·목 클래스 / 수·금 클래스</dd><dt>수업 시간</dt><dd>오전 10:00~10:50 (50분)</dd></dl><p class="small-note">체험 방문 날짜·시간은 신청 후 학원과 협의합니다.</p></div>
           </li>
         </ul>
       </div>
@@ -94,8 +93,8 @@
 
         <ul class="feature-list">
           <li class="feature-card">
-            <h3>Easy Shuffle</h3>
-            <p>셔플의 기본 동작부터 차근차근 익히고 연습하는 셔플 기본기 클래스입니다.</p>
+            <div class="class-copy"><p class="class-tag">STEP BY STEP</p><h3>Easy Shuffle</h3><p>셔플의 기본 동작부터 차근차근 익히고 연습하는 셔플 기본기 클래스입니다.</p><a class="text-link in-page-link" href="#event-practice" aria-label="Easy Shuffle 소개에서 무료 체험 안내 보기">무료 체험 안내 보기 <span aria-hidden="true">↗</span></a></div>
+            <div class="class-timetable"><p class="timetable-label">CLASS SCHEDULE</p><dl><dt>수업 요일</dt><dd>화·목 클래스 / 수·금 클래스</dd><dt>수업 시간</dt><dd>오전 11:00~11:50 (50분)</dd></dl><p class="small-note">체험 방문 날짜·시간은 신청 후 학원과 협의합니다.</p></div>
           </li>
         </ul>
       </div>
@@ -105,8 +104,8 @@
 
         <ul class="feature-list">
           <li class="feature-card">
-            <h3>Kids K-POP</h3>
-            <p>아이들이 다양한 K-POP 음악에 맞춰 즐겁게 안무를 배우는 클래스입니다.</p>
+            <div class="class-copy"><p class="class-tag">DANCE FOR KIDS</p><h3>Kids K-POP</h3><p>아이들이 다양한 K-POP 음악에 맞춰 즐겁게 안무를 배우는 클래스입니다.</p><a class="text-link in-page-link" href="#event-practice" aria-label="Kids K-POP 소개에서 무료 체험 안내 보기">무료 체험 안내 보기 <span aria-hidden="true">↗</span></a></div>
+            <div class="class-timetable"><p class="timetable-label">CLASS SCHEDULE</p><dl><dt>수업 요일</dt><dd>화·목 클래스 / 수·금 클래스</dd><dt>수업 시간</dt><dd>오후 4:00~4:40 (40분)<br>오후 5:00~5:50 (50분)</dd></dl><p class="small-note">체험 방문 날짜·시간은 신청 후 학원과 협의합니다.</p></div>
           </li>
         </ul>
       </div>
@@ -116,8 +115,8 @@
 
         <ul class="feature-list">
           <li class="feature-card">
-            <h3>K-POP Dance</h3>
-            <p>다양한 K-POP 음악에 맞춰 안무를 배우며 춤을 즐기는 클래스입니다.</p>
+            <div class="class-copy"><p class="class-tag">FEEL THE K-POP</p><h3>K-POP Dance</h3><p>다양한 K-POP 음악에 맞춰 안무를 배우며 춤을 즐기는 클래스입니다.</p><a class="text-link in-page-link" href="#event-practice" aria-label="K-POP Dance 소개에서 무료 체험 안내 보기">무료 체험 안내 보기 <span aria-hidden="true">↗</span></a></div>
+            <div class="class-timetable"><p class="timetable-label">CLASS SCHEDULE</p><dl><dt>수업 요일</dt><dd>화·목 클래스 / 수·금 클래스</dd><dt>수업 시간</dt><dd>오후 7:00~7:50 (50분)<br>오후 8:00~8:50 (50분)</dd></dl><p class="small-note">체험 방문 날짜·시간은 신청 후 학원과 협의합니다.</p></div>
           </li>
         </ul>
       </div>
@@ -126,18 +125,74 @@
     </section>
 
     <section id="steps">
-      <h2>수강 방법</h2>
-
-      <ol>
-        <li>클래스 소개를 확인하고 원하는 수업을 선택합니다.</li>
-        <li>수업 일정과 시간표를 확인합니다.</li>
-        <li>수강 신청을 통해 원하는 클래스에 등록합니다.</li>
+      <p class="eyebrow">02 / HOW TO START</p>
+      <h2>첫 수업 이렇게 시작해보세요!</h2>
+      <ol class="how-steps">
+        <li><span aria-hidden="true">01</span><h3>클래스 살펴보기</h3><p>수업 내용과 요일·시간을 확인하고 나에게 맞는 클래스를 찾아보세요.</p></li>
+        <li><span aria-hidden="true">02</span><h3>체험 신청 작성하기</h3><p>이름과 연락처, 희망 클래스·요일을 선택하고 신청 내용을 확인하세요.</p></li>
+        <li><span aria-hidden="true">03</span><h3>방문 일정 협의하기</h3><p>실제 이용 시 학원과 날짜·시간을 협의해 체험 일정을 확정합니다.</p></li>
       </ol>
     </section>
 
+    <section id="event-practice" class="trial-section" aria-labelledby="trialTitle">
+      <p class="eyebrow">03 / YOUR FIRST DANCE</p>
+      <h2 id="trialTitle">무료 체험 수업 신청</h2>
+      <p>이름과 안내사항을 확인한 뒤 희망 클래스·요일을 선택해주세요. 클래스별 1회 체험이며, 방문 날짜·시간은 신청 후 학원과 협의하여 확정합니다.</p>
+      <p class="trial-operating">운영일 <strong>화~금요일</strong><span aria-hidden="true"> · </span>체험 일정 <strong>신청 후 협의</strong></p>
+      <p class="prototype-note">이 페이지는 실제 접수 없이 브라우저에 신청 내역을 저장하는 과제용 프로토타입입니다.</p>
+      <p id="trialDraftStatus" role="status" aria-live="polite"></p>
+
+      <div class="event-grid">
+        <article class="event-card">
+          <span class="event-number" aria-hidden="true">01</span>
+          <h3>체험 안내 살펴보기</h3>
+          <button id="infoButton" type="button" aria-controls="infoMessage" aria-expanded="false">
+            체험 수업 안내 보기
+          </button>
+          <p id="infoMessage" hidden>
+            초이스 댄스 스튜디오의 무료 체험 수업을 통해 즐겁게 춤을 경험해 보세요!
+            각 클래스별로 1회씩 무료 체험이 가능합니다.
+            화~금요일 운영과 클래스 시간표를 확인하고 희망 요일을 선택해주세요. 방문 날짜와 시간은 신청 후 학원과 협의하며, 신청만으로 방문 예약이 확정되지는 않습니다.
+          </p>
+        </article>
+
+        <article class="event-card">
+          <span class="event-number" aria-hidden="true">02</span>
+          <h3>이름 입력하기</h3>
+
+          <label for="trialName">이름</label>
+          <input type="text" id="trialName" minlength="2" maxlength="10" aria-describedby="trialNameHelp trialNameCount trialDraftStatus" placeholder="이름을 입력하세요">
+
+          <p id="trialNameHelp" class="small-note">2~10자로 입력해주세요.</p>
+          <p id="trialNameCount" aria-live="polite">
+            0 / 10자
+          </p>
+        </article>
+
+        <article class="event-card">
+          <span class="event-number" aria-hidden="true">03</span>
+          <h3>신청 이어가기</h3>
+
+          <label for="trialAgree" class="agree-row">
+            <input type="checkbox" id="trialAgree">
+            체험 수업 안내사항을 확인했습니다.
+          </label>
+
+          <p id="trialAgreeMessage" aria-live="polite">
+            안내사항을 확인해주세요.
+          </p>
+
+          <button id="trialStartButton" type="button" disabled>
+            체험 수업 신청하기
+          </button>
+        </article>
+      </div>
+    </section>
+
     <section id="subscribe" class="subscribe-card">
+      <p class="eyebrow">04 / APPLICATION</p>
       <h2>수강 신청</h2>
-      <p>원하는 클래스와 수강 유형을 선택하여 신청 절차를 진행해 보세요.</p>
+      <p class="section-intro">원하는 클래스와 수강 유형을 선택하여 신청 절차를 진행해 보세요.</p>
 
       <!-- 시작 화면 -->
       <div id="registerStart">
@@ -236,7 +291,7 @@
           <p id="classError" class="register-error" aria-live="polite"></p>
           <p id="classHelp">수강할 클래스를 하나 선택해주세요. 필수 선택 항목입니다.</p>
 
-          <label for="classDays">수강 요일 <span class="required-label">(필수)</span></label>
+          <label for="classDays"><span id="classDaysLabel">수강 요일</span> <span class="required-label">(필수)</span></label>
           <select id="classDays" name="classDays" aria-describedby="classDaysHelp classDaysError classSchedule" required>
             <option value="">수강 요일을 선택하세요</option>
             <option value="화·목">화·목 클래스</option>
@@ -305,6 +360,7 @@
             <dd id="summaryPlan"></dd>
           </dl>
 
+          <p id="trialSummaryNote" class="trial-guidance" hidden>무료 체험 1회 신청입니다. 선택한 요일은 희망 요일이며, 방문 예약이 확정된 것은 아닙니다. 실제 이용 시 화~금 운영일과 클래스 시간표를 기준으로 학원과 방문 날짜·시간을 협의해주세요.</p>
           <p id="submitStatus" role="status" aria-live="polite" tabindex="-1"></p>
 
           <div class="register-actions">
@@ -324,7 +380,8 @@
         <p id="registerMessage" tabindex="-1" aria-live="polite">
           신청 내용 확인이 완료되었습니다.
         </p>
-        <p>실제 수강 신청 접수는 진행되지 않은 프로토타입입니다.</p>
+        <p id="trialCompletionNote" class="trial-guidance" hidden>체험 방문 예약은 아직 확정되지 않았습니다. 실제 이용 시 학원과 방문 날짜·시간을 협의해주세요. 운영일은 화~금요일입니다.</p>
+        <p class="prototype-note">실제 수강 신청 접수는 진행되지 않은 프로토타입입니다.</p>
 
         <a class="history-link" href="#registration-history">내 신청 내역 보기</a>
         <button id="restartRegister" type="button">
@@ -332,11 +389,11 @@
         </button>
       </div>
 
-      <p>카카오톡 채널을 통해서도 수강 문의 및 신청이 가능합니다.</p>
-      <img src="./assets/images/kakao-channel-qr.jpg" alt="초이스 댄스 스튜디오 카카오톡 채널로 연결되는 QR코드">
+      <aside class="contact-card"><div><p class="eyebrow">CONTACT THE STUDIO</p><h3>방문 일정이 궁금하신가요?</h3><p>실제 수강·체험 문의는 학원 카카오톡 채널을 이용해주세요.</p><p class="small-note">화~금 운영 · 방문 날짜와 시간은 학원과 협의</p></div><img src="./assets/images/kakao-channel-qr.jpg" alt="초이스 댄스 스튜디오 카카오톡 채널로 연결되는 QR코드"></aside>
     </section>
 
     <section id="registration-history" aria-labelledby="historyTitle">
+      <p class="eyebrow">05 / MY APPLICATIONS</p>
       <h2 id="historyTitle" tabindex="-1">내 신청 내역</h2>
       <p>이 브라우저에 저장되는 과제용 신청 내역입니다. 실제 수강 신청 접수는 진행되지 않습니다.</p>
       <div class="history-filters" role="group" aria-label="신청 내역 상태 필터">
@@ -371,60 +428,12 @@
       </dialog>
     </section>
 
-    <section id="event-practice">
-      <h2>무료 체험 수업</h2>
-      <p>이름과 안내사항을 확인한 뒤 신청 화면에서 연락처·클래스·요일을 선택합니다. 실제 접수 없이 브라우저에 저장하는 과제용 체험입니다.</p>
-      <p id="trialDraftStatus" role="status" aria-live="polite"></p>
 
-      <div class="event-grid">
-        <article class="event-card">
-          <h3>체험 수업 안내</h3>
-          <button id="infoButton" type="button">
-            체험 수업 안내 보기
-          </button>
-          <p id="infoMessage" hidden>
-            초이스 댄스 스튜디오의 무료 체험 수업을 통해 즐겁게 춤을 경험해 보세요!
-            각 클래스별로 1회씩 무료 체험이 가능합니다.
-            클래스 시간표를 확인하고 원하는 수업을 신청해 보세요!
-          </p>
-        </article>
-
-        <article class="event-card">
-          <h3>체험 수업 신청자 이름</h3>
-
-          <label for="trialName">이름</label>
-          <input type="text" id="trialName" maxlength="10" placeholder="이름을 입력하세요">
-
-          <p id="trialNameCount" aria-live="polite">
-            0 / 10자
-          </p>
-        </article>
-
-        <article class="event-card">
-          <h3>체험 수업 안내사항 확인</h3>
-
-          <label for="trialAgree" class="agree-row">
-            <input type="checkbox" id="trialAgree">
-            체험 수업 안내사항을 확인했습니다.
-          </label>
-
-          <p id="trialAgreeMessage" aria-live="polite">
-            안내사항을 확인해주세요.
-          </p>
-
-          <button id="trialStartButton" type="button" disabled>
-            체험 수업 신청하기
-          </button>
-        </article>
-      </div>
-    </section>
   </main>
 
-  <footer>
-    <p>© 초이스 댄스 스튜디오 | Choi's Dance Studio</p>
-  </footer>
+  <footer><div><p class="footer-brand">CHOI'S DANCE STUDIO</p><p>춤을 좋아하는 모든 분들의 새로운 시작.</p></div><p>© 초이스 댄스 스튜디오<br><span class="small-note">수업 과제용 웹 프로토타입</span></p></footer>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=final-2"></script>
 
 </body>
 
